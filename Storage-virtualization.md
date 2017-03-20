@@ -1,10 +1,10 @@
 #
-  
+
 # Storage virtualization
 
 ***
 
-## Basic concepts: Storage, PV, LV, LVM, NFS
+## Basic concepts: Storage, PV, LV, LVM
 
 ### What is a **P**hysical **V**olume (PV)?
   Usually a _hard disk_, but can be any 'similar' device.
@@ -52,5 +52,4 @@ The first megabyte of each PV contains a special structure called the *LVM Heade
 * Are used to offer backup: a snapshot of the current status can be performed. Helps us keep a healthy status, in case something goes wrong, we can restore it.
 * **Best usage I have found**: LVM works in a shared storage cluster, where PV on different machines across a network.
 > *Problem*: could require a daemon to mediate access via some form of locking.
-
 
