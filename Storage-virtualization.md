@@ -1,0 +1,56 @@
+#
+  
+# Storage virtualization
+
+***
+
+## Basic concepts: Storage, PV, LV, LVM, NFS
+
+### What is a **P**hysical **V**olume (PV)?
+  Usually a _hard disk_, but can be any 'similar' device.
+
+### What is a **L**ogical **V**olume (LV)?
+  A disk partition, a standard block device. For example, the LV can contain a whole file system 
+
+### What is a **L**ogical **V**olume **M**anager (LVM)?
+  A device mapper that offers LV management over Linux OS. Provides a higher level of view  of the disk storage on a computer or a network of computers. All LVs managed by LVM can be resized, moved around at will. 
+ For example, it allows the System Administrator to deal with groups such as "development" and "sales" rather than PVs like the usual "sda" or "sdb".
+  
+  
+     
+![](https://www.howtoforge.com/images/lvm/lvm_scheme_full.png)
+      
+     
+As you can see in this example, _/dev/sdb1_, _/dev/sdc1_ , _/dev/sdd1_ , _/dev/sde1_ are all PV's grouped under a common fileserver. The top level is the Logical Volume that manages the Volume Group as a whole. 
+
+> Q: A good practice is to not allocate the full space to LV but leave some unused space. **WHY?**
+
+> A: You can enlarge the logical volume later, as soon as more Phyisical Volumes are added.
+
+### Kinds of LVMs:
+* LVM 1 - A mature product that has been considered stable for some years now. You can find it in the 2.4 series kernel.
+* LVM 2 - Latest and greatest version of LVM for Linux. Offers backward compatibility with LVM1 - excepting system snapshots
+
+### Implementation for a LVM:
+The first megabyte of each PV contains a special structure called the *LVM Header*. Originally, the LVM Header used to be written also on the last megabyte, in case of partial hardware failure, for redundancy. Later it was changed to only the first megabyte. Each PV's header contains the Volume Group layout, the UUIDs of all other PVs and LVs. 
+> Q: Why all this trouble?
+
+> A: This simplifies a lot data recovery in case a PV is lost.
+
+### Example of LVM Header
+
+![](https://upload.wikimedia.org/wikipedia/commons/0/0d/Example_LVM_head.png)
+
+### LVM 1 vs. LVM 2 - Most relevant (among others):
+* Max number of PVs: 256 vs 2^32 PVs (4.294.967.296)
+* Max number of LVs: 256 vs 2^32 PVs (4.294.967.296)
+* Max device size: 2Terabytes vs 8 Exabytes
+
+### Common usages of LVM
+* Works great as manager for storage farms - cloud storage for example. You can add PVs, change, remove without causing downtime. 
+* Can also be used on your own laptop. **HOW?** Have you installed an OS and failed to calculate the necessary amount of space? If this has happened to you, then you should know that LVM allows you resizing later allocated space, you can add PVs later and integrated them into the LV, ending this nightmare.
+* Are used to offer backup: a snapshot of the current status can be performed. Helps us keep a healthy status, in case something goes wrong, we can restore it.
+* **Best usage I have found**: LVM works in a shared storage cluster, where PV on different machines across a network.
+> *Problem*: could require a daemon to mediate access via some form of locking.
+
+
