@@ -39,7 +39,7 @@ The first megabyte of each PV contains a special structure called the *LVM Heade
 ### LVM 1 vs. LVM 2 - Most relevant (among others):
 * Max number of PVs: 256 vs 2^32 PVs (4.294.967.296)
 * Max number of LVs: 256 vs 2^32 PVs (4.294.967.296)
-* Max device size: 2Terabytes vs 8 Exabytes
+* Max device size: 2 Terabytes vs 8 Exabytes
 
 ### Common usages of LVM
 * Works great as manager for storage farms - cloud storage for example. You can add PVs, change, remove without causing downtime. 
