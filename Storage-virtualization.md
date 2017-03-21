@@ -1,7 +1,4 @@
 #
-
-# Storage virtualization
-
 ***
 
 ## Basic concepts: Storage, PV, LV, LVM
