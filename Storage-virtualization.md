@@ -1,5 +1,3 @@
-#
-***
 
 ## Basic concepts: Storage, PV, LV, LVM
 
