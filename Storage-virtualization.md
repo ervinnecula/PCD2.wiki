@@ -51,22 +51,22 @@ The first megabyte of each PV contains a special structure called the *LVM Heade
 
 ### Examples
 
-> Physical disks
->                 
->   Disk1 (/dev/sda):
->      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
->     |Partition1 50GB (Physical volume) |Partition2 80GB (Physical volume)     |
->     |/dev/sda1                         |/dev/sda2                             |
->     |_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
->                                   
->   Disk2 (/dev/sdb):
->      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
->     |               Partition1 120GB (Physical volume)                  |
->     |                           /dev/sdb1                               |
->     |_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _|
+` Physical disks`
+                 
+   `Disk1 (/dev/sda):`
+      `_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _`
+     `|Partition1 50GB (Physical volume) |Partition2 80GB (Physical volume)     |`
+     `|/dev/sda1                         |/dev/sda2                             |`
+     `|_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |`
+                                   
+   `Disk2 (/dev/sdb):`
+      `_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _`
+     `|               Partition1 120GB (Physical volume)                  |`
+     `|                           /dev/sdb1                               |`
+     `|_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _|`
 
->   LVM logical volumes (/dev/MyStorage/ = /dev/sda1 + /dev/sda2 + /dev/sdb1):
->      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
->     |Logical volume1 15GB  |Logical volume2 35GB      |Logical volume3 200GB               |
->     |/dev/MyStorage/rootvol|/dev/MyStorage/homevol    |/dev/MyStorage/mediavol             |
->     |_ _ _ _ _ _ _ _ _ _ _ |_ _ _ _ _ _ _ _ _ _ _ _ _ |_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |
+   `LVM logical volumes (/dev/MyStorage/ = /dev/sda1 + /dev/sda2 + /dev/sdb1):`
+      `_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ `
+     `|Logical volume1 15GB  |Logical volume2 35GB      |Logical volume3 200GB               |`
+     `|/dev/MyStorage/rootvol|/dev/MyStorage/homevol    |/dev/MyStorage/mediavol             |`
+     `|_ _ _ _ _ _ _ _ _ _ _ |_ _ _ _ _ _ _ _ _ _ _ _ _ |_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ |`
