@@ -39,8 +39,23 @@ Imagine a server has this configuration:
 | /dev/sdb1 | /home | 
 | /dev/sdc1 | /data | 
 
+Rule is that everything must be exported under a single directory, so follow these steps:
 
 1. ``mkdir /export``
 2. ``mkdrid /export/home`` and ``mkdir /export/data``
 3. ``mount --bind /home /export/home`` and ``mount --bind /data /export/data``
-4. Now that server should
+4. Now that server should specify in file ``/etc/exports`` under this format:
+
+
+| /export |   192.168.0.0/24 |
+|-------------|------------------|
+| /export/home  |  192.168.0.0/24 |
+| /export/data  |  192.168.0.0/24 |
+
+This will grant the client 192.168.0.0/24 full access to ``/export/home`` and ``/export/data/``. If you want to grant access to all clients, use ``*`` character.
+5. You can now propagate the changes in the ``/etc/exports`` file using ``exportfs -rv``
+6. The Daemon can be configured via ``/etc/conf.d/nfs`` (number of threads, version of NFS available)
+7. Start the service by typing ``/etc/init.d/nfs start``
+8. Start the client service by typing ``rc-service nfsclient start``
+9. Now you can mount a remote directory and subdirectories using ``mount 192.168.0.1:/home /home`` and ``mount 192.168.0.1:/data /data`` (you have to provide the full path for NFSv3, no need otherwise)
+10. If you mount directories on IPv6 then use ``mount [2001::215:c5ff:fb3e:e2b1]:home /home`` instead of ``mount 192.168.0.1:/home /home``.
