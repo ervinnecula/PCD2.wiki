@@ -52,7 +52,8 @@ Rule is that everything must be exported under a single directory, so follow the
 | /export/home  |  192.168.0.0/24 |
 | /export/data  |  192.168.0.0/24 |
 
-This will grant the client 192.168.0.0/24 full access to ``/export/home`` and ``/export/data/``. If you want to grant access to all clients, use ``*`` character.
+  This will grant the client 192.168.0.0/24 full access to ``/export/home`` and ``/export/data/``. If you want to grant access to all clients, use ``*`` character.
+
 5. You can now propagate the changes in the ``/etc/exports`` file using ``exportfs -rv``
 6. The Daemon can be configured via ``/etc/conf.d/nfs`` (number of threads, version of NFS available)
 7. Start the service by typing ``/etc/init.d/nfs start``
