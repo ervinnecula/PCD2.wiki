@@ -19,4 +19,28 @@ Some examples:
 * **NFS Version 1** started as an in-house experiment of Sun Microsystems. 
 * **NFS Version 2** released in March 1989, originally used UDP. Limitations on NFSv2 are related to the fact that it only allows up to 2GB of a file to be read, due to 32-bit constaints.
 * **NFS Version 3** adds support to handle files larger than 2GB. **Added support for asynchronous writes on server**. Added TCP support as a transport for NFS. This way, it made NFS over WAN(Wide Area Network) more feasible.
-* **NFS Version 4** released in 2000
+* **NFS Version 4** released in 2000, was influenced by Andrew File System(AFS) and includes performance improvements, stronger security and introduces a stateful protocol.
+* **NFS Version 4.1 and 4.2** are written as we speak by the Internet Engineering Task Force
+
+### Implementation of NFS
+
+Imagine a simple Client-Server model interaction where the client needs that that is currently stored on the Server. This is what happens in NFS: 
+1. The server has daemon processes running as nfsd.
+2. The server administrator determines what to make available, what will the client be able to mount, what directories. For example ``/etc/folder`` using the ``exportfs`` command.
+3. The server has to ensure that the client can connect through its firewall.
+4. The client can mount locally, the previously exported server folder, using ``mount`` command.
+5. If all goes well, the client should be able to use the mounted folder and subfolders as if it were a local directory.
+
+### Example
+Imagine a server has this configuration:
+
+| Device | Mount directory |  
+|-----------|-----------------|
+| /dev/sdb1 | /home | 
+| /dev/sdc1 | /data | 
+
+
+1. ``mkdir /export``
+2. ``mkdrid /export/home`` and ``mkdir /export/data``
+3. ``mount --bind /home /export/home`` and ``mount --bind /data /export/data``
+4. Now that server should
