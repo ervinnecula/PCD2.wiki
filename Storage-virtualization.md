@@ -5,7 +5,7 @@
   Usually a _hard disk_, but can be any 'similar' device.
 
 ### What is a **L**ogical **V**olume (LV)?
-  A disk partition, a standard block device. For example, the LV can contain a whole file system 
+  A disk partition, a standard block device. For example, the LV can contain a whole file system.
 
 ### What is a **L**ogical **V**olume **M**anager (LVM)?
   A device mapper that offers LV management over Linux OS. Provides a higher level of view  of the disk storage on a computer or a network of computers. All LVs managed by LVM can be resized, moved around at will. 
