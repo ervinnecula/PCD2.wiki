@@ -31,6 +31,20 @@ Imagine a simple Client-Server model interaction where the client needs that tha
 4. The client can mount locally, the previously exported server folder, using ``mount`` command.
 5. If all goes well, the client should be able to use the mounted folder and subfolders as if it were a local directory.
 
+![](http://www.redhatlinuxsysadmin.com/redhat-linux-system-administration/module5/images/nfs.gif)
+
+### Deeper details
+
+* When someone accesses a file over NFS, the kernel places a RPC call (synchronous - client waiii...ts) to the nfs Daemon (nfsd) on the server machine.
+* Now the Daemon will check the filename, user and group id rights. 
+* If user and group ids are the same on both Server and Client machines, then user gets access to the file.
+* A lot of user ids
+* Problems can appear when scaling, performance is not that great.
+* Maintaining a true distributed system can be a little difficul if a lot of machines supply data.
+* NFS is stateless -> server knows nothing about clients (daemon actually does).
+* Recovery is a matter of seconds/minutes since server doesn't keep track of past requests.
+* Major goal is archieved: provide a distributed file system allowing machine/system independence.
+
 ### Example
 Imagine a server has this configuration:
 
