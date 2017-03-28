@@ -38,7 +38,6 @@ Imagine a simple Client-Server model interaction where the client needs that tha
 * When someone accesses a file over NFS, the kernel places a RPC call (synchronous - client waiii...ts) to the nfs Daemon (nfsd) on the server machine.
 * Now the Daemon will check the filename, user and group id rights. 
 * If user and group ids are the same on both Server and Client machines, then user gets access to the file.
-* A lot of user ids
 * Problems can appear when scaling, performance is not that great.
 * Maintaining a true distributed system can be a little difficul if a lot of machines supply data.
 * NFS is stateless -> server knows nothing about clients (daemon actually does).
