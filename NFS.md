@@ -1,4 +1,4 @@
-## Keywords: NFS, RPC
+## Keywords: NFS
 
 ### What is NFS?
 It is a distributed file system protocol that allows a user on a computer to access files over a network the same way that he would on local storage. It was first developed by Sun Microsystems in 1984, but now it is an open standard defined in RFC, so you can start implementing the protocol if you want. :laughing: 
